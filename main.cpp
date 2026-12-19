@@ -2,6 +2,7 @@
 #include <iostream>
 #include <stack>
 #include <string>
+#include <algorithm>
 using namespace std;
 
 int longestValidParentheses(string s) {
@@ -13,14 +14,12 @@ int longestValidParentheses(string s) {
     for (int i = 0; i < s.length(); i++) {
         if (s[i] == '(') {
             st.push(i);
-        } 
-        else {
+        } else {
             st.pop();
 
             if (st.empty()) {
                 st.push(i);
-            } 
-            else {
+            } else {
                 ans = max(ans, i - st.top());
             }
         }
@@ -31,7 +30,7 @@ int longestValidParentheses(string s) {
 
 int main() {
     string s;
-    cin >> s;
+    getline(cin, s);
 
     cout << longestValidParentheses(s);
 
